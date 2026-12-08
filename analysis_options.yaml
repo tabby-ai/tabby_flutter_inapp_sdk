@@ -49,8 +49,9 @@ analyzer:
     - "lib/src/http/**"
     - "**.g.dart"
     - "**.freezed.dart"
-  plugins:
-    - dart_code_metrics
+    - build/**
+    - android/**
+    - ios/**
 
 linter:
   rules:

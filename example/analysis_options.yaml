@@ -30,3 +30,9 @@ linter:
 formatter:
   page_width: 80
   # trailing_commas: preserve
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
