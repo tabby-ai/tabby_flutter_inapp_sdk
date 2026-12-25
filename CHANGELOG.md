@@ -1,3 +1,6 @@
+# 2.1.1
+- Widened the `permission_handler` constraint from `^11.4.0` to `>=11.4.0 <14.0.0`, so apps that need `permission_handler` 12.x or 13.x no longer get a version conflict. The SDK uses only the camera and microphone `request()` / `isGranted` APIs, which are the same in 11.4.0 and 13.1.1. No integration changes required.
+
 # 2.1.0
 - 🆕 New `TabbyWebView.showWebViewAsync(...)` — an awaitable way to open checkout: the SDK closes the sheet on the first result and the future resolves with `WebViewResult?` (`null` if the sheet was dismissed before checkout finished). No changes to the existing `showWebView` — current integrations keep working as is.
 
