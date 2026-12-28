@@ -1,3 +1,7 @@
+# 2.1.1
+- Added support for `permission_handler` 12.x and 13.x: the constraint is now `>=11.4.0 <14.0.0`.
+- Android: if your app uses `permission_handler` 13.x, set `compileSdk` to 37.
+
 # 2.1.0
 - 🆕 New `TabbyWebView.showWebViewAsync(...)` — an awaitable way to open checkout: the SDK closes the sheet on the first result and the future resolves with `WebViewResult?` (`null` if the sheet was dismissed before checkout finished). No changes to the existing `showWebView` — current integrations keep working as is.
 
