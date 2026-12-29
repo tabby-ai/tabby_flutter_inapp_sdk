@@ -39,6 +39,11 @@ dev_dependencies:
   flutter_lints: ^2.0.0
   test: ^1.21.1
 flutter:
+  # Read when Flutter runs from the repo root; without it `flutter pub get`
+  # here can add CocoaPods back to example/ios. Apps using the SDK ignore it.
+  config:
+    enable-swift-package-manager: true
+
   assets:
     - assets/images/tabby-badge.png
     - assets/images/2.0x/tabby-badge.png
