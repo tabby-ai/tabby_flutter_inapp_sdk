@@ -35,9 +35,5 @@ build_both:
 publish:
 	fvm dart pub publish
 
-pods:
-	fvm flutter precache --ios
-	pod install --repo-update --project-directory=example/ios
-
 tests:
 	fvm flutter test
