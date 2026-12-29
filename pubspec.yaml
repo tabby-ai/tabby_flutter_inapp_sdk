@@ -4,7 +4,8 @@ version: 2.1.2
 homepage: https://github.com/tabby-ai/tabby_flutter_inapp_sdk
 
 environment:
-  sdk: ">=2.15.0 <4.0.0"
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
 
 dependencies:
   flutter:

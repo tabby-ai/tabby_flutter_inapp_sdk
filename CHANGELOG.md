@@ -1,7 +1,8 @@
 # 2.1.2
 - Android: a new installation or a full `flutter pub upgrade` picks up `permission_handler` 13.x automatically, and it requires `compileSdk 37` (with 36 the Android build fails). Not ready for 37? Just add `permission_handler: ^12.0.0` to your app's `pubspec.yaml`.
 - Readme: with Swift Package Manager, iOS permissions are taken from `Info.plist`; the `Podfile` macros are only needed for CocoaPods.
-- Readme: updated the minimum versions to Flutter 3.27 and Dart 3.6, which the SDK dependencies already require.
+- Minimum versions in `pubspec.yaml` and Readme are now Flutter 3.27 and Dart 3.6. The SDK dependencies already require them, so nothing changes for existing integrations.
+- Readme: replaced the removed `TabbyPresentationSnippet` with `TabbyProductPageSnippet`.
 - No API changes.
 
 # 2.1.1
