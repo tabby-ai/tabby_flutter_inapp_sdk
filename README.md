@@ -4,12 +4,32 @@ Use the Tabby checkout in your Flutter app.
 
 ## Requirements
 
-- Dart: `3.6` or newer
-- Flutter: `3.27` or newer
-- Android: `minSdk 21` or higher; `minSdk 24` and `compileSdk 37` with `permission_handler` 13.x (see [Android `compileSdk`](#android-compilesdk-and-permission_handler))
-- iOS: `12.0` or newer, Xcode `14` or newer (Xcode `15` or newer with Swift Package Manager)
+- Dart: `3.13` or newer
+- Flutter: `3.47` or newer (tested with 3.50)
+- Android: `minSdk 24` or higher; `compileSdk 37` with `permission_handler` 13.x (see [Android `compileSdk`](#android-compilesdk-and-permission_handler))
+- iOS: `15.0` or newer, Xcode `15` or newer
 
-These are the lowest versions the SDK dependencies support. Newer releases of the dependencies may need more recent versions.
+On an older Flutter? Stay on version 2.x of the SDK until you are ready to upgrade.
+
+### Using the SDK with `material_ui`
+
+Since 3.0.0 the SDK is built on [`material_ui`](https://pub.dev/packages/material_ui), the package that replaces `package:flutter/material.dart`.
+
+- Your app already uses `MaterialApp` from `material_ui`: nothing to do. The SDK does not need `MaterialUiCompatibilityBridge`.
+- Your app still uses `MaterialApp` from `package:flutter/material.dart`: run `flutter pub add material_ui` and add its localizations delegate to your app. Without it, opening the checkout or the "Learn more" page fails with `No MaterialLocalizations found`.
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart' as material_ui;
+
+MaterialApp(
+  localizationsDelegates: const [
+    // Keep the delegates your app already has.
+    material_ui.GlobalMaterialLocalizations.delegate,
+  ],
+  // ...
+)
+```
 
 ## 1️⃣ Adding Android and iOS-specific configuration
 
@@ -89,7 +109,7 @@ For any clarification, please refer to the [permission_handler](https://pub.dev/
 
 ### Android `compileSdk` and `permission_handler`
 
-A new installation or a full `flutter pub upgrade` picks up `permission_handler` 13.x automatically. It requires `compileSdk 37`: with 36 the Android build fails. Set it in `android/app/build.gradle.kts` (or `build.gradle`):
+A new installation or a full `flutter pub upgrade` picks up `permission_handler` 13.x automatically. It requires `compileSdk 37`: with 36 the build fails on Android Gradle Plugin 9. Set it in `android/app/build.gradle.kts` (or `build.gradle`):
 
 ```kotlin
 android {

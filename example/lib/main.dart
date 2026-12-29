@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tabby_flutter/pages/api_key.dart';
 import 'package:tabby_flutter/pages/chechout_page.dart';
 import 'package:tabby_flutter/pages/home_page.dart';
@@ -17,11 +16,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Tabby Flutter SDK Demo',
-      localizationsDelegates: const [
-        GlobalCupertinoLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       supportedLocales: const [Locale('en'), Locale('ar')],
       locale: const Locale('en'), // Use it for check Arabic locale
       theme: ThemeData(primarySwatch: Colors.green),
