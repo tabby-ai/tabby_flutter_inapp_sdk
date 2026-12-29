@@ -1,6 +1,7 @@
 // ignore_for_file: lines_longer_than_80_chars
 
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -43,6 +44,13 @@ TabbyCheckoutPayload _payloadWithCurrency(Currency currency) {
   );
 }
 
+String _pubspecVersion() {
+  final pubspec = File('pubspec.yaml').readAsStringSync();
+  return RegExp(r'^version:\s*(\S+)', multiLine: true)
+      .firstMatch(pubspec)!
+      .group(1)!;
+}
+
 void main() {
   group('TabbySDK.setup', () {
     test(
@@ -67,7 +75,8 @@ void main() {
       expect(req.headers['Content-Type'], contains('application/json'));
       expect(req.headers.containsKey('Authorization'), isFalse,
           reason: 'bootstrap config endpoint is merchant-agnostic; no auth');
-      expect(req.headers['X-SDK-Version'], startsWith('Flutter/'));
+      expect(req.headers['X-SDK-Version'], 'Flutter/${_pubspecVersion()}',
+          reason: 'bump getVersionHeader() together with pubspec.yaml');
       expect(jsonDecode(req.body), <String, dynamic>{});
     });
   });
