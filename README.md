@@ -4,10 +4,12 @@ Use the Tabby checkout in your Flutter app.
 
 ## Requirements
 
-- Dart sdk: `">=2.15.0 <4.0.0"`
-- Flutter: `">=2.5.0"`
-- Android: `minSdkVersion 17` and add support for `androidx` (see [AndroidX Migration](https://flutter.dev/docs/development/androidx-migration) to migrate an existing app)
-- iOS: `--ios-language swift`, Xcode version `>= 12`
+- Dart: `3.6` or newer
+- Flutter: `3.27` or newer
+- Android: `minSdk 21` or higher; `minSdk 24` and `compileSdk 37` with `permission_handler` 13.x (see [Android `compileSdk`](#android-compilesdk-and-permission_handler))
+- iOS: `12.0` or newer, Xcode `14` or newer (Xcode `15` or newer with Swift Package Manager)
+
+These are the lowest versions the SDK dependencies support. Newer releases of the dependencies may need more recent versions.
 
 ## 1️⃣ Adding Android and iOS-specific configuration
 
@@ -34,9 +36,23 @@ Feel free to edit descriptions according to your App
 
 While the permissions are being requested during runtime, you'll still need to tell the OS which permissions your app might potentially use. That requires adding permission configuration to iOS-specific files.
 
-The `permission_handler` plugin use macros to control whether a permission is enabled.
+The `permission_handler` plugin uses macros to control whether a permission is enabled. How they are set depends on how your app integrates iOS plugins.
 
-## Please also make sure you've edited your `post_install` script in your app `Podfile` to include the following:
+### Swift Package Manager
+
+You don't need to edit the `Podfile`: `permission_handler` enables the camera and microphone permissions from the `Info.plist` keys above.
+
+After changing `Info.plist`, clear Xcode's DerivedData once so the change is picked up:
+
+```bash
+rm -rf ~/Library/Developer/Xcode/DerivedData
+```
+
+If you start builds from Xcode rather than with `flutter run` or `flutter build`, `permission_handler` can't find your `Info.plist` on its own, and the permissions are reported as denied. Set its path as described in "Builds started from Xcode.app" in the [permission_handler](https://pub.dev/packages/permission_handler) documentation.
+
+### CocoaPods
+
+Only if your app uses CocoaPods, edit the `post_install` script in your app `Podfile` to include the following:
 
 ```ruby
 post_install do |installer|
@@ -71,6 +87,22 @@ For any clarification, please refer to the [permission_handler](https://pub.dev/
 <uses-permission android:name="android.permission.AUDIO_CAPTURE" />
 ```
 
+### Android `compileSdk` and `permission_handler`
+
+A new installation or a full `flutter pub upgrade` picks up `permission_handler` 13.x automatically. It requires `compileSdk 37`: with 36 the Android build fails. Set it in `android/app/build.gradle.kts` (or `build.gradle`):
+
+```kotlin
+android {
+    compileSdk = 37
+}
+```
+
+Not ready for `compileSdk 37`? Pin `permission_handler` 12.x, which works with `compileSdk 35` and newer, in your app's `pubspec.yaml`:
+
+```yaml
+dependencies:
+  permission_handler: ^12.0.0
+```
 
 ## 2️⃣ Usage
 

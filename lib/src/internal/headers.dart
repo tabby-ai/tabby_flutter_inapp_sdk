@@ -100,5 +100,5 @@ String getHeader() {
 }
 
 String getVersionHeader() {
-  return 'Flutter/2.1.1';
+  return 'Flutter/2.1.2';
 }
