@@ -270,20 +270,17 @@ Also you can use TabbyWebView as inline widget on your page:
   }
 ```
 
-### TabbyPresentationSnippet
+### TabbyProductPageSnippet
 
-<p>
-  <img src="./doc/snippet_en.png" width="375" title="english button">
-  <img src="./doc/snippet_ar.png" width="375" title="arabic button">
-</p>
-
-For show `TabbyPresentationSnippet` you can add as inline widget on your page:
+To show the Tabby promo on a product page, add `TabbyProductPageSnippet` as an inline widget. Call `TabbySDK().setup(...)` first:
 
 ```dart
-  TabbyPresentationSnippet(
-    price: mockPayload.amount,
-    currency: mockPayload.currency,
-    lang: lang,
+  TabbyProductPageSnippet(
+    price: 340,
+    currency: Currency.aed,
+    lang: Lang.en,
+    merchantCode: 'ae', // pay attention, this might be different for different merchants
+    apiKey: TabbySDK().publicKey,
   )
 ```
 
