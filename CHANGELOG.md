@@ -1,3 +1,9 @@
+# 3.0.0
+- ❗ Breaking change: the SDK now requires Flutter 3.47 / Dart 3.13 or newer and supports Flutter 3.50. On an older Flutter, stay on 2.x until you are ready to upgrade.
+- ❗ Breaking change: the SDK moved from `package:flutter/material.dart` to `material_ui`. If your app already uses `material_ui`, there is nothing to do, and the SDK no longer needs `MaterialUiCompatibilityBridge`. If it doesn't yet, add one localizations delegate (see "Using the SDK with `material_ui`" in Readme).
+- Minimum platform versions follow Flutter 3.47: Android `minSdk 24`, iOS 15.0.
+- No changes to the SDK's own API: classes, methods and parameters stay the same.
+
 # 2.1.2
 - Android: a new installation or a full `flutter pub upgrade` picks up `permission_handler` 13.x automatically, and it requires `compileSdk 37` (with 36 the Android build fails). Not ready for 37? Just add `permission_handler: ^12.0.0` to your app's `pubspec.yaml`.
 - Readme: with Swift Package Manager, iOS permissions are taken from `Info.plist`; the `Podfile` macros are only needed for CocoaPods.
